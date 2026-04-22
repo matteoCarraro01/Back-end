@@ -11,7 +11,7 @@ const userSchema = new mongoose.Schema({
 
 
 
-// AuthorSchema.pre('save', async function () {
+// UserSchema.pre('save', async function () {
 //     if (!this.isModified('password')) {
 //         return;
 //     }

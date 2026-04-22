@@ -8,7 +8,7 @@ export async function login(req, res) {
     try {
         const { email, password } = req.body;
 
-        let userLog = await Author.findOne({ email: email });
+        let userLog = await User.findOne({ email: email });
 
         console.log("USER TROVATO", userLog)
 

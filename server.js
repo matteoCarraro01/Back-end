@@ -6,7 +6,7 @@ import cors from 'cors';
 import authRouter from './routes/auth.js';
 import passport from 'passport';
 import googleStrategy from './strategy/googleStrategy.js';
-
+import cartRoutes from './routes/cart.js';
 
 
 
@@ -34,7 +34,7 @@ passport.use(googleStrategy);
 
 app.use('/favorites', favoritesRoutes);
 app.use('/auth', authRouter);
-
+app.use('/cart', cartRoutes);
 
 app.listen(process.env.PORT, () => {
     console.log("server in ascolto")

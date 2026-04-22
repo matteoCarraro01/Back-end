@@ -1,4 +1,4 @@
-import Author from "../models/User.js";
+import User from "../models/User.js";
 import mongoose from "mongoose";
 
 
@@ -7,7 +7,7 @@ export async function findAll(req, res) {
     try {
         const { page, limit } = req.query;
         //const { page } = req.query;
-        const authorsQuery = Author.find();
+        const authorsQuery = User.find();
         if (page && limit) {
             authorsQuery.skip((page - 1) * limit).limit(limit);
             // authorsQuery.skip((page - 1) * 1).limit(1);
@@ -26,7 +26,7 @@ export async function findById(req, res) {
         if (!mongoose.Types.ObjectId.isValid(id)) {
             return res.status(400).json({ message: 'invalid author id' })
         }
-        const author = await Author.findById(id)
+        const author = await User.findById(id)
         if (!author) {
             return res.status(404).json({
                 message: 'author not found'
@@ -42,9 +42,9 @@ export async function findById(req, res) {
 export async function create(req, res) {
     try {
         const { name, surname, email, birthDate, avatar, password } = req.body;
-        const author = new Author({ name, surname, email, birthDate, avatar, password });
-        const newAuthor = await author.save();
-        res.status(201).json(newAuthor);
+        const author = new User({ name, surname, email, birthDate, avatar, password });
+        const newUser = await author.save();
+        res.status(201).json(newUser);
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
@@ -56,8 +56,8 @@ export async function getCancel(req, res) {
         if (!mongoose.Types.ObjectId.isValid(id)) {
             return res.status(400).json({ message: 'invalid author id' })
         }
-        const deletedAuthor = await Author.findByIdAndDelete(id)
-        if (!deletedAuthor) {
+        const deletedUser = await User.findByIdAndDelete(id)
+        if (!deletedUser) {
             return res.status(404).json({
                 message: 'author not found'
             })
@@ -75,17 +75,17 @@ export async function update(req, res) {
             return res.status(400).json({ message: 'invalid author id' })
         }
         const { name, surname, email, birthDate, avatar } = req.body;
-        const updateAuthor = await Author.findByIdAndUpdate(id, {
+        const updateUser = await User.findByIdAndUpdate(id, {
             name, surname, email, birthDate, avatar
         }, {
             returnDocument: 'after'
         })
-        if (!updateAuthor) {
+        if (!updateUser) {
             return res.status(404).json({
                 message: 'author not found'
             })
         }
-        res.status(200).json(updateAuthor);
+        res.status(200).json(updateUser);
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
@@ -101,7 +101,7 @@ export async function uploadAvatar(req, res) {
         if (!req.file) {
             return res.status(400).json({ message: 'Invalid file' });
         }
-        const author = await Author.findByIdAndUpdate(id, { avatar: req.file.path }, {
+        const author = await User.findByIdAndUpdate(id, { avatar: req.file.path }, {
             returnDocument: 'after'
         })
         if (!author) {
